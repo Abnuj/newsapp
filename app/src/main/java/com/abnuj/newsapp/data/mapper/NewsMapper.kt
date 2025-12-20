@@ -7,12 +7,12 @@ import com.abnuj.newsapp.data.remote.model.ArticleDto
 import com.abnuj.newsapp.data.remote.model.NewsDto
 
 fun NewsDto.toNewsEntity(): NewsEntity {
-    val articles = this.articles?.map { it.toArticle() } ?:
+    val articles = this.articles?.map { it.toArticle() } ?: emptyList()
     return NewsEntity(
         status = this.status ?: "",
         totalResults = this.totalResults ?: 0L,
         articles = articles
-    ))
+    )
 }
 
 fun ArticleDto.toArticle(): Article {
@@ -26,6 +26,5 @@ fun ArticleDto.toArticle(): Article {
         urlToImage ?: "",
         publishedAt ?: "",
         content ?: ""
-    )
     )
 }

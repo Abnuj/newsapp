@@ -13,8 +13,8 @@ data class NewsEntity(
 )
 
 data class Article(
-    val author: String = "",
     val source: Source = Source(),
+    val author: String = "",
     val title: String = "",
     val description: String = "",
     val url: String = "",
